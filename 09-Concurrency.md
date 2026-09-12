@@ -12,12 +12,20 @@ top-level statements.
 
 `spawn` runs a closure on another thread and returns a slot id; `wait` joins it.
 
-    def main(): None {
-        id = spawn(| | {
-            write("from the other thread");
-        });
-        wait(id);
-    }
+```narval
+def main(): None {
+    id = spawn(| | {
+        write("from the other thread");
+    });
+
+    wait(id);
+}
+```
+
+```console
+$ narval spawn.nv
+from the other thread
+```
 
 ## Worker to result
 
@@ -26,33 +34,53 @@ and a mutation of a captured variable does not propagate back. What *is* shared 
 behind a container — which is what makes the useful pattern possible, a worker writing into a
 tensor it captured:
 
-    def main(): None {
-        a: Tensor<float, [8]> = Tensor.zeros(8);
-        body = | | {
-            for i in 0..8 { a[i] = float(i) * 2.0; }
-        };
-        id = spawn(body);
-        wait(id);
-        write(a.tolist());
-    }
+```narval
+def main(): None {
+    a: Tensor<float, [8]> = Tensor.zeros(8);
 
-That prints `[0.000000, 2.000000, 4.000000, 6.000000, 8.000000, 10.000000, 12.000000,
-14.000000]`. The loop inside the closure is not decoration: it is the shape the tensor path can
-lower, and a loop that cannot be lowered that way does not compile inside a closure.
+    body = | | {
+        for i in 0..8 {
+            a[i] = float(i) * 2.0;
+        }
+    };
+
+    id = spawn(body);
+    wait(id);
+
+    write(a.tolist());
+}
+```
+
+```console
+$ narval worker.nv
+[0.000000, 2.000000, 4.000000, 6.000000, 8.000000, 10.000000, 12.000000, 14.000000]
+```
+
+The loop inside the closure is not decoration: it is the shape the tensor path can lower, and a
+loop that cannot be lowered that way does not compile inside a closure.
 
 ## Channels
 
 `chan()` creates a channel, `send` writes a value into it, and `recv` reads one, blocking until a
 value is available.
 
-    def main(): None {
-        c = chan();
-        id = spawn(| | {
-            send(c, 42);
-        });
-        write(recv(c));
-        wait(id);
-    }
+```narval
+def main(): None {
+    c = chan();
+
+    id = spawn(| | {
+        send(c, 42);
+    });
+
+    write(recv(c));
+    wait(id);
+}
+```
+
+```console
+$ narval channel.nv
+42
+```
 
 ## par_for
 
@@ -60,14 +88,26 @@ value is available.
 as `(start, end)`. The iterations must be independent: a chunk writes its own range and nothing
 else.
 
-    def main(): None {
-        a: Tensor<float, [8]> = Tensor.zeros(8);
-        body = |lo: int, hi: int| {
-            for i in lo..hi { a[i] = float(i) * 2.0; }
-        };
-        write(par_for(body, 8));
-        write(a.tolist());
-    }
+```narval
+def main(): None {
+    a: Tensor<float, [8]> = Tensor.zeros(8);
+
+    body = |lo: int, hi: int| {
+        for i in lo..hi {
+            a[i] = float(i) * 2.0;
+        }
+    };
+
+    write(par_for(body, 8));
+    write(a.tolist());
+}
+```
+
+```console
+$ narval par.nv
+0
+[0.000000, 2.000000, 4.000000, 6.000000, 8.000000, 10.000000, 12.000000, 14.000000]
+```
 
 It returns `0`, not the body's last value. The number of workers is the host's CPU count, capped
 at 8 and at the free slots of the shared thread table, so a program that already spawns cannot
