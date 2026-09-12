@@ -107,11 +107,4 @@ narval
 6
 ```
 
-## Things to know
-
-- Comments start with `#`; `//` is not a comment.
-- A closure with no parameters is `| |`, with the space. `||` is not that.
-- A closure captures by value: a mutation of a captured variable does not propagate out. See
-  [Ownership](05-Ownership).
-
 Next: [Types](03-Types).

@@ -64,7 +64,7 @@ lowering has had a chance to hide it.
 
 ## Things to know before you write much
 
-- Comments start with `#`. `//` is not a comment.
+- Comments start with `#`. `//` is not a comment: it is integer division.
 - Source is ASCII. Non-ASCII bytes have broken the lexer in practice; an en-dash inside a comment
   was enough.
 - A closure with no parameters is written `| |`, with the space between the bars.
