@@ -4,6 +4,10 @@ Threads are part of the language, not a library. There is no GC and no global lo
 shared between two threads is shared in the real sense — the rules below are what keeps that
 sound.
 
+Every example below sits in a `def main` because they all create closures, and a closure is a
+value — a value cannot exist at module scope. `def main` is invoked automatically after the
+top-level statements.
+
 ## spawn and wait
 
 `spawn` runs a closure on another thread and returns a slot id; `wait` joins it.
