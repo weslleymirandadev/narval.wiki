@@ -272,12 +272,6 @@ once
 after
 ```
 
-**Checked 2026-09-12, `forever` does not carry a variable across passes:** a value assigned in the
-body is not visible to the next iteration, so `n = 0; forever { n = n + 1; write(n); if (n >= 3) {
-break; } }` prints `1` forever; use `while (true)` for a loop whose exit depends on an updated
-variable.
-
-
 ### Values carried across iterations
 
 The body keeps what it assigns. A variable written in one iteration is visible in the next, no
