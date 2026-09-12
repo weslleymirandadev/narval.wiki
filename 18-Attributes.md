@@ -139,7 +139,7 @@ bob
 ana
 ```
 
-Assignment shares a value (see [Ownership](05-Ownership)); `clone()` is how you ask for a second,
+Assignment shares a value (see [Ownership](17-Ownership)); `clone()` is how you ask for a second,
 independent one. Writing through the clone leaves the original untouched.
 
 ### json — out as text, from_json — in from text
@@ -221,10 +221,10 @@ compile time.
 ## The other attributes
 
 - `@[vectorize]` on an element-wise loop over a float tensor asks for SIMD; see
-  [Tensors and SIMD](11-Tensors-and-SIMD).
+  [Tensors and SIMD](14-Tensors).
 - `@[no_std]` marks a program that is built without libc and the runtime; see
-  [Freestanding](14-Freestanding).
+  [Freestanding](21-Freestanding).
 - `@[optimize(tile=..., vectorize)]` passes tiling and vectorization hints to the transform pass.
   `@[optimize(parallelize)]` and `@[optimize(unroll=N)]` are refused with a diagnostic rather than
   accepted and ignored — the compiler does not announce capacity it does not have. Use
-  `par_for` to run a loop in parallel (see [Concurrency](09-Concurrency)).
+  `par_for` to run a loop in parallel (see [Concurrency](11-Concurrency)).
