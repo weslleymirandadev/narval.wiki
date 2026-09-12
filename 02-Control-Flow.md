@@ -277,6 +277,31 @@ body is not visible to the next iteration, so `n = 0; forever { n = n + 1; write
 break; } }` prints `1` forever; use `while (true)` for a loop whose exit depends on an updated
 variable.
 
+
+### Values carried across iterations
+
+The body keeps what it assigns. A variable written in one iteration is visible in the next, no
+matter which scope the assignment sits in — including a nested `if`:
+
+```narval
+n = 0;
+
+forever {
+    n += 1;
+    write(n);
+    if (n >= 3) {
+        break;
+    }
+}
+```
+
+```console
+$ narval count.nv
+1
+2
+3
+```
+
 ## `break`
 
 `break` leaves the innermost enclosing loop and execution continues with the statement after it.
