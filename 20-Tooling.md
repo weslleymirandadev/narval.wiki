@@ -76,7 +76,7 @@ narval --enabled-targets  # list the LLVM targets in this build
 ```
 
 `--explain-ownership` also sits in this group, reporting the drop decisions the compiler made; see
-[Ownership](05-Ownership).
+[Ownership](17-Ownership).
 
 ## Writing and running tests
 
