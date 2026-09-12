@@ -95,6 +95,31 @@ Only the matching arm's block runs, and `write("after")` confirms the statement 
 afterwards. Arms are tried top to bottom, so with two arms naming the same literal only the first
 fires.
 
+
+### Alternatives in a pattern
+
+A pattern may list alternatives separated with `|`, and the arm runs when any of them matches:
+
+```narval
+name = "leao";
+
+match name {
+    "weslley" => write("Oi Weslley!"),
+    "mayk" | "leao" => write("Oi vadia!"),
+    _ => {
+        write("someone else");
+    }
+}
+```
+
+```console
+$ narval names.nv
+Oi vadia!
+```
+
+The `_` arm is the default: it matches whatever reached it. One arm or the other runs, never both —
+the arms are tried in order and the first match wins.
+
 ## `for` over a range
 
 `for <name> in <range> { ... }` repeats the body once per value in a range, binding `<name>` to each.
