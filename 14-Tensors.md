@@ -277,7 +277,7 @@ $ narval share.nv
 9.000000
 ```
 
-A second, independent buffer is not what plain assignment gives; see [Ownership](05-Ownership) for
+A second, independent buffer is not what plain assignment gives; see [Ownership](17-Ownership) for
 the rule and the containers it applies to.
 
 ## Arithmetic and broadcasting
