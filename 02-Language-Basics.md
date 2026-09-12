@@ -5,40 +5,64 @@
 A declaration carries its type. A first assignment can also become a declaration, and then the
 type is inferred from the value:
 
-    n: int = 7;          # declared, with a type
-    i = 0;               # a first assignment becomes a declaration
+```narval
+n: int = 7;          # declared, with a type
+i = 0;               # a first assignment becomes a declaration
+```
 
 ## Control flow
 
 `if` and `while` take a condition and a block. Braces are required, even for a single statement:
 
-    n: int = 7;
-    if n > 5 { write("big"); } else { write("small"); }
-    i = 0;
-    while i < 3 { i = i + 1; }
-    write(i);
+```narval
+n: int = 7;
 
-    $ narval branch.nv
-    big
-    3
+if n > 5 {
+    write("big");
+} else {
+    write("small");
+}
+
+i = 0;
+while i < 3 {
+    i = i + 1;
+}
+write(i);
+```
+
+```console
+$ narval branch.nv
+big
+3
+```
 
 A `for` over a range hands the loop variable each value, with the end exclusive:
 
-    for k in 0..3 { write(k); }
+```narval
+for k in 0..3 {
+    write(k);
+}
+```
 
-    $ narval ranges.nv
-    0
-    1
-    2
+```console
+$ narval ranges.nv
+0
+1
+2
+```
 
-This is all top-level code: a file is a sequence of statements, and they run in order. Nothing
-here needs to be wrapped in a function.
+This is all top-level code: a file is a sequence of statements, and they run in order. None of it
+needs to be wrapped in a function.
 
 ## Functions
 
 A function names its parameter types and its return type:
 
-    def twice(x: int): int { return x * 2; }
+```narval
+def twice(x: int): int {
+    return x * 2;
+}
+```
 
 ## Closures
 
@@ -46,26 +70,41 @@ A closure is a value, and a value cannot be created at module scope — so a clo
 function to live in. `def main` is invoked automatically after the top-level statements, which
 makes it the natural place:
 
-    def twice(x: int): int { return x * 2; }
+```narval
+def twice(x: int): int {
+    return x * 2;
+}
 
-    def main(): None {
-        write(twice(21));
-        f = |x: int|: int { return x + 1; };
-        write(f(41));
-    }
+def main(): None {
+    write(twice(21));
 
-    $ narval functions.nv
-    42
-    42
+    f = |x: int|: int { return x + 1; };
+    write(f(41));
+}
+```
+
+```console
+$ narval functions.nv
+42
+42
+```
 
 A closure is written with the same `:` syntax as a function, and it can be assigned, passed and
 called like any other value.
 
 ## Strings
 
-    name = "narval";
-    write(name);        # narval
-    write(len(name));   # 6
+```narval
+name = "narval";
+write(name);
+write(len(name));
+```
+
+```console
+$ narval strings.nv
+narval
+6
+```
 
 ## Things to know
 
