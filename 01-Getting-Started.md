@@ -1,18 +1,26 @@
 # Getting Started
 
-The smallest Narval program is a function and a call to `write`:
+Narval takes the statements at the top of a file and runs them:
 
-    def main(): None {
-        write("hello");
-    }
-
-Run it with the compiler:
+    write("hello");
 
     $ narval hello.nv
     hello
 
-Top-level statements run in order, and `def main` is invoked after them — so a program can set
-things up at module scope and still have a main.
+That is a complete program — there is no required entry point and no boilerplate to satisfy.
+
+You will want a function as soon as you want a closure, because a closure is a value and a value
+cannot be created at module scope: the compiler rejects it with "closures cannot appear at module
+scope". `def main` is invoked automatically after the top-level statements, which makes it the
+convenient place for one:
+
+    def main(): None {
+        f = |x: int|: int { return x + 1; };
+        write(f(41));
+    }
+
+An `@[no_std]` program is the one case that does need an entry point of its own; see
+[Freestanding](11-Freestanding).
 
 ## The command line
 
