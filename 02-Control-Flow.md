@@ -140,6 +140,25 @@ uses it, so `for i in 1...4` is refused with `Expected '{', but got token: '...'
 A range is consumed by the loop rather than produced as a value: `r = 0..5;` is refused with
 `Expected ';', but got token: '..'`.
 
+
+### Binding with `_`
+
+The loop variable may be `_` — the same throwaway `match` accepts — for a loop whose body does not
+need the value:
+
+```narval
+for _ in 0..3 {
+    write("tick");
+}
+```
+
+```console
+$ narval tick.nv
+tick
+tick
+tick
+```
+
 ## `for` over a container
 
 The same `for` walks an array, binding the loop name to each element in turn.
