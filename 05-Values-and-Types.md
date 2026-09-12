@@ -553,3 +553,31 @@ bob
 
 Its three-argument form is the one the runtime implements; calling it with two arguments reaches the
 backend with the wrong arity and fails to lower.
+
+## A range as a value
+
+A range on the right-hand side of a binding is a container of the values it spans. `mut` gives a
+vector, a plain binding gives the array form, and `..` stops before the upper bound while `..=`
+includes it:
+
+```narval
+mut v = 0..5;
+write(v);
+write(v[0]);
+write(len(v));
+
+c = 0..=5;
+write(c);
+```
+
+```console
+$ narval ranges.nv
+[0, 1, 2, 3, 4]
+0
+5
+[0, 1, 2, 3, 4, 5]
+```
+
+The range is unrolled while the program is compiled, so nothing of it survives into the binary —
+what is left is the container itself, indexable and measurable like any other. Both bounds have to
+be integer literals for this form.
