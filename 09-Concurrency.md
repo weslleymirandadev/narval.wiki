@@ -4,22 +4,23 @@ Threads are part of the language, not a library. There is no GC and no global lo
 shared between two threads is shared in the real sense — the rules below are what keeps that
 sound.
 
-Every example below sits in a `def main` because they all create closures, and a closure is a
-value — a value cannot exist at module scope. `def main` is invoked automatically after the
-top-level statements.
+Every example below puts its closure in a named function and calls that function from the top
+level: a closure is a value, and a value cannot be created at module scope.
 
 ## spawn and wait
 
 `spawn` runs a closure on another thread and returns a slot id; `wait` joins it.
 
 ```narval
-def main(): None {
+def greet(): None {
     id = spawn(| | {
         write("from the other thread");
     });
 
     wait(id);
 }
+
+greet();
 ```
 
 ```console
@@ -35,7 +36,7 @@ behind a container — which is what makes the useful pattern possible, a worker
 tensor it captured:
 
 ```narval
-def main(): None {
+def fill(): None {
     a: Tensor<float, [8]> = Tensor.zeros(8);
 
     body = | | {
@@ -49,6 +50,8 @@ def main(): None {
 
     write(a.tolist());
 }
+
+fill();
 ```
 
 ```console
@@ -65,7 +68,7 @@ loop that cannot be lowered that way does not compile inside a closure.
 value is available.
 
 ```narval
-def main(): None {
+def send_one(): None {
     c = chan();
 
     id = spawn(| | {
@@ -75,6 +78,8 @@ def main(): None {
     write(recv(c));
     wait(id);
 }
+
+send_one();
 ```
 
 ```console
@@ -89,7 +94,7 @@ as `(start, end)`. The iterations must be independent: a chunk writes its own ra
 else.
 
 ```narval
-def main(): None {
+def fill_parallel(): None {
     a: Tensor<float, [8]> = Tensor.zeros(8);
 
     body = |lo: int, hi: int| {
@@ -101,6 +106,8 @@ def main(): None {
     write(par_for(body, 8));
     write(a.tolist());
 }
+
+fill_parallel();
 ```
 
 ```console
