@@ -15,14 +15,15 @@ That is a complete program — there is no required entry point and no boilerpla
 
 You will want a function as soon as you want a closure, because a closure is a value and a value
 cannot be created at module scope: the compiler rejects it with "closures cannot appear at module
-scope". `def main` is invoked automatically after the top-level statements, which makes it the
-convenient place for one:
+scope". the closure goes in a function, and the function is called from the top level:
 
 ```narval
-def main(): None {
+def run(): None {
     f = |x: int|: int { return x + 1; };
     write(f(41));
 }
+
+run();
 ```
 
 ```console
