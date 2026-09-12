@@ -235,12 +235,12 @@ holds. As with `if`, the parentheses are optional.
 
 ```narval
 i = 0;
-soma = 0;
+sum = 0;
 while i < 5 {
-    soma = soma + i;
-    i = i + 1;
+    sum += i;
+    i += 1;
 }
-write(soma);
+write(sum);
 write(i);
 ```
 
