@@ -308,16 +308,16 @@ while (true) {
     }
     write("c");
 }
-write("fim");
+write("end");
 ```
 
 ```console
 $ narval prog.nv
 a
-fim
+end
 ```
 
-The `break` in the guarded branch ends the loop, so `write("c")` never runs and `write("fim")` does.
+The `break` in the guarded branch ends the loop, so `write("c")` never runs and `write("end")` does.
 `break` works the same way inside `for`.
 
 **Checked 2026-09-12, the value written in the breaking pass does not escape:** with
