@@ -79,7 +79,11 @@ write("after");
 
 match "b" {
     "a" => write("A");
-    "b" => { write("B"); write("!"); }
+    "b" => {
+        write("B");
+        write("!");
+    },
+    _ => write("none of this") # default
 }
 ```
 
@@ -101,25 +105,19 @@ fires.
 A pattern may list alternatives separated with `|`, and the arm runs when any of them matches:
 
 ```narval
-name = "leao";
+name = "weslley";
 
 match name {
-    "weslley" => write("Oi Weslley!"),
-    "mayk" | "leao" => write("Oi vadia!"),
-    _ => {
-        write("someone else");
-    }
+    "weslley" => write("Hi Weslley!"),
+    "neves" | "miranda" => write("Surname"),
+    _ => write("someone else")
 }
 ```
 
 ```console
 $ narval names.nv
-Oi vadia!
+Hi Weslley!
 ```
-
-The `_` arm is the default: it matches whatever reached it. One arm or the other runs, never both —
-the arms are tried in order and the first match wins.
-
 
 ### Ranges in a pattern
 
@@ -131,7 +129,7 @@ n = 5;
 
 match n {
     1 => write("one"),
-    3..6 => write("between 3 and 6"),
+    3..6 | 10..15 => write("between 3 and 6 or 10 and 15"),
     _ => write("something else"),
 }
 
