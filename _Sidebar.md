@@ -2,34 +2,42 @@
 
 **Basics**
 
-- [Getting Started](01-Getting-Started)
-- [Language Basics](02-Language-Basics)
-- [Types](03-Types)
-- [Collections](04-Collections)
+- [01 Getting Started](01-Getting-Started)
+- [02 Control Flow](02-Control-Flow)
+- [03 Functions](03-Functions)
+- [04 Operators](04-Operators)
+- [05 Values and Types](05-Values-and-Types)
 
-**Core**
+**Data**
 
-- [Ownership](05-Ownership)
-- [Classes and methods](06-Classes-and-methods)
-- [Attributes and derive](07-Attributes-and-derive)
-- [Imports and modules](08-Imports-and-modules)
+- [06 Collections](06-Collections)
 
-**Advanced**
+**Objects and errors**
 
-- [Concurrency](09-Concurrency)
-- [Tensors](10-Tensors)
-- [Tensors and SIMD](11-Tensors-and-SIMD)
-- [Comptime](12-Comptime)
-- [Macros](13-Macros)
+- [07 Classes](07-Classes)
+- [08 Errors](08-Errors)
+- [09 Enums](09-Enums)
 
-**Systems**
+**Program structure**
 
-- [Freestanding](14-Freestanding)
-- [FFI](15-FFI)
-- [Tooling](16-Tooling)
+- [10 Modules and FFI](10-Modules-and-FFI)
+- [11 Concurrency](11-Concurrency)
+- [12 Comptime](12-Comptime)
+- [13 Macros](13-Macros)
 
-**Standard library**
+**Numbers and hardware**
 
-- [Strings and file](17-Strings-and-file)
-- [SQLite](18-SQLite)
-- [Reflection](19-Reflection)
+- [14 Tensors](14-Tensors)
+- [15 GPU](15-GPU)
+
+**Runtime**
+
+- [16 Reflection](16-Reflection)
+- [17 Ownership](17-Ownership)
+- [18 Attributes](18-Attributes)
+
+**Tools and targets**
+
+- [19 Standard Library](19-Standard-Library)
+- [20 Tooling](20-Tooling)
+- [21 Freestanding](21-Freestanding)
