@@ -369,9 +369,30 @@ end
 `3` is missing from the output and the loop finishes normally, which is what `continue` means: the
 statement after it (`write(i)`) is skipped for that pass only.
 
-**Checked 2026-09-12, `continue` in a `while` loop does not return to the condition:** with
-`i = 0; while i < 5 { i = i + 1; if (i == 2) { continue; } write(i); }` the program prints `1` and
-then loops forever, so `continue` is reliable in `for` only.
+`continue` carries the counter forward in a `while` too, so the loop moves past the skipped pass
+and ends on its own condition:
+
+```narval
+i = 0;
+
+while i < 5 {
+    i = i + 1;
+    if (i == 2) {
+        continue;
+    }
+    write(i);
+}
+write("fim");
+```
+
+```console
+$ narval skip.nv
+1
+3
+4
+5
+fim
+```
 
 ## `return`
 
