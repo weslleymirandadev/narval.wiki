@@ -67,20 +67,21 @@ def twice(x: int): int {
 ## Closures
 
 A closure is a value, and a value cannot be created at module scope — so a closure needs a
-function to live in. `def main` is invoked automatically after the top-level statements, which
-makes it the natural place:
+function to live in, and that function is called from the top level:
 
 ```narval
 def twice(x: int): int {
     return x * 2;
 }
 
-def main(): None {
+def run(): None {
     write(twice(21));
 
     f = |x: int|: int { return x + 1; };
     write(f(41));
 }
+
+run();
 ```
 
 ```console
