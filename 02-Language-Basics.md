@@ -12,13 +12,11 @@ type is inferred from the value:
 
 `if` and `while` take a condition and a block. Braces are required, even for a single statement:
 
-    def main(): None {
-        n: int = 7;
-        if n > 5 { write("big"); } else { write("small"); }
-        i = 0;
-        while i < 3 { i = i + 1; }
-        write(i);
-    }
+    n: int = 7;
+    if n > 5 { write("big"); } else { write("small"); }
+    i = 0;
+    while i < 3 { i = i + 1; }
+    write(i);
 
     $ narval branch.nv
     big
@@ -26,12 +24,15 @@ type is inferred from the value:
 
 A `for` over a range hands the loop variable each value, with the end exclusive:
 
-    for i in 0..3 { write(i); }
+    for k in 0..3 { write(k); }
 
     $ narval ranges.nv
     0
     1
     2
+
+This is all top-level code: a file is a sequence of statements, and they run in order. Nothing
+here needs to be wrapped in a function.
 
 ## Functions
 
@@ -41,10 +42,11 @@ A function names its parameter types and its return type:
 
 ## Closures
 
-A closure is a value, written with the same `:` syntax, and it can be assigned, passed and called
-like any other value:
+A closure is a value, and a value cannot be created at module scope — so a closure needs a
+function to live in. `def main` is invoked automatically after the top-level statements, which
+makes it the natural place:
 
-    f = |x: int|: int { return x + 1; };
+    def twice(x: int): int { return x * 2; }
 
     def main(): None {
         write(twice(21));
@@ -55,6 +57,9 @@ like any other value:
     $ narval functions.nv
     42
     42
+
+A closure is written with the same `:` syntax as a function, and it can be assigned, passed and
+called like any other value.
 
 ## Strings
 
