@@ -320,9 +320,27 @@ end
 The `break` in the guarded branch ends the loop, so `write("c")` never runs and `write("end")` does.
 `break` works the same way inside `for`.
 
-**Checked 2026-09-12, the value written in the breaking pass does not escape:** with
-`n = 0; while (true) { n = n + 1; if (n >= 3) { break; } } write(n);` the program prints `2`, not
-`3` — the assignment made in the iteration that breaks is lost on the way out.
+The pass that breaks keeps the value it reached, so it is visible after the loop:
+
+```narval
+n = 0;
+
+while (true) {
+    n = n + 1;
+    if (n >= 3) {
+        break;
+    }
+}
+write(n);
+```
+
+```console
+$ narval count.nv
+3
+```
+
+The same holds when the assignment sits before the guard rather than inside a nested block — the
+`for` and the `forever` behave alike, since a `forever` is a `while (true)`.
 
 ## `continue`
 
