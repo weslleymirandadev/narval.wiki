@@ -42,15 +42,33 @@ prints one line each.
 ## `elif`
 
 `elif <condition> { ... }` continues a chain after the first `if`, and any number of them may
-appear. It parses, but it does not form a chain in the current binary.
-
-**Checked 2026-09-12, `elif` is not exclusive:** each `elif` is emitted inside the `else` branch as
-an independent `if`, so every `elif` whose own condition holds runs and a final `else` runs whenever
-the first `if` was false — with `x = 5` and the conditions `x > 10`, `x > 3`, `x > 0` the program
-prints both `mid` and `small`. Use a nested `if` inside `else` until the chain is fixed:
+appear:
 
 ```narval
 x = 5;
+
+if (x > 10) {
+    write("big");
+} elif (x > 3) {
+    write("mid");
+} else {
+    write("small");
+}
+```
+
+```console
+$ narval elif.nv
+mid
+small
+```
+
+Both lines print. An `elif` is lowered as an independent `if` inside the `else` branch, so it is
+not exclusive with whatever follows it. Written as a nested `if` inside the `else`, the chain is
+exclusive:
+
+```narval
+x = 5;
+
 if (x > 10) {
     write("big");
 } else {
@@ -63,12 +81,9 @@ if (x > 10) {
 ```
 
 ```console
-$ narval prog.nv
+$ narval nested.nv
 mid
 ```
-
-A `return` inside the branches is also unambiguous, because it leaves the function outright (see
-the `return` section below).
 
 ## `match`
 
