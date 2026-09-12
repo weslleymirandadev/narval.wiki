@@ -70,4 +70,4 @@ lowering has had a chance to hide it.
 - A closure with no parameters is written `| |`, with the space between the bars.
 - Closure parameters carry their types: `|lo: int, hi: int|`.
 
-Next: [Language Basics](02-Language-Basics).
+Next: [Language Basics](02-Control-Flow).
