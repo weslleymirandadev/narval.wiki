@@ -62,29 +62,6 @@ mid
 small
 ```
 
-Both lines print. An `elif` is lowered as an independent `if` inside the `else` branch, so it is
-not exclusive with whatever follows it. Written as a nested `if` inside the `else`, the chain is
-exclusive:
-
-```narval
-x = 5;
-
-if (x > 10) {
-    write("big");
-} else {
-    if (x > 3) {
-        write("mid");
-    } else {
-        write("small");
-    }
-}
-```
-
-```console
-$ narval nested.nv
-mid
-```
-
 ## `match`
 
 `match <subject> { <pattern> => <body> ... }` compares the subject against each arm in order and
