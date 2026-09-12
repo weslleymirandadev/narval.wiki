@@ -95,14 +95,6 @@ Only the matching arm's block runs, and `write("after")` confirms the statement 
 afterwards. Arms are tried top to bottom, so with two arms naming the same literal only the first
 fires.
 
-**Checked 2026-09-12, `_` is not a catch-all:** the parser rewrites `_` (and the word `default`) into
-an identifier named `default`, so the arm matches only when the subject equals a variable `default`;
-with no such variable in scope the compiler warns and compares against `0`. See
-[Values and Types](05-Values-and-Types) for how `_` behaves as a value.
-
-**Checked 2026-09-12, a range in an arm never matches:** `match 5 { 4..=9 => write("mid"); }`
-compiles and prints nothing, so ranges are usable in `for` only.
-
 ## `for` over a range
 
 `for <name> in <range> { ... }` repeats the body once per value in a range, binding `<name>` to each.
