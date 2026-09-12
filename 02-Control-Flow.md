@@ -120,6 +120,39 @@ Oi vadia!
 The `_` arm is the default: it matches whatever reached it. One arm or the other runs, never both —
 the arms are tried in order and the first match wins.
 
+
+### Ranges in a pattern
+
+A pattern may be a range. `x..y` stops before `y` and `x..=y` includes it, and the same works for
+characters — `'a'..='z'`, `'A'..='Z'` and their ASCII neighbours:
+
+```narval
+n = 5;
+
+match n {
+    1 => write("one"),
+    3..6 => write("between 3 and 6"),
+    _ => write("something else"),
+}
+
+c = 'Q';
+
+match c {
+    'a'..='z' => write("lower"),
+    'A'..='Z' => write("upper"),
+    _ => write("other"),
+}
+```
+
+```console
+$ narval ranges.nv
+between 3 and 6
+upper
+```
+
+The bounds are checked with the same comparison the language uses elsewhere, so a range of strings
+works the same way a range of ints does.
+
 ## `for` over a range
 
 `for <name> in <range> { ... }` repeats the body once per value in a range, binding `<name>` to each.
