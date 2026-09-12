@@ -43,4 +43,4 @@ to its string form, which is how `describe` folds an integer into a string.
 
 A method is called with the receiver on the left, and it can return anything a function can. The
 `__str__` and `__eq__` methods that `@[derive(...)]` writes are the same mechanism with names the
-compiler gives special meaning — see [Attributes and derive](07-Attributes-and-derive).
+compiler gives special meaning — see [Attributes and derive](18-Attributes).
