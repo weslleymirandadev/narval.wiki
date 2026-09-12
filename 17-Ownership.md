@@ -32,7 +32,7 @@ garbage collector and nothing to close by hand.
 A closure captures **by value**: names it reads are snapshotted into cells when the closure is
 created, so a mutation of a captured variable does not propagate back out. What *is* shared is
 the buffer behind a container — which is why a worker writing into a captured tensor works, and a
-captured counter does not. See [Concurrency](09-Concurrency).
+captured counter does not. See [Concurrency](11-Concurrency).
 
 ## The compiler tells you what it decided
 
