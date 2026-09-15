@@ -28,16 +28,15 @@
 **Numbers and hardware**
 
 - [14 Tensors](14-Tensors)
-- [15 GPU](15-GPU)
 
 **Runtime**
 
-- [16 Reflection](16-Reflection)
-- [17 Ownership](17-Ownership)
-- [18 Attributes](18-Attributes)
+- [15 Reflection](16-Reflection)
+- [16 Ownership](17-Ownership)
+- [17 Attributes](18-Attributes)
 
 **Tools and targets**
 
-- [19 Standard Library](19-Standard-Library)
-- [20 Tooling](20-Tooling)
-- [21 Freestanding](21-Freestanding)
+- [18 Standard Library](19-Standard-Library)
+- [19 Tooling](20-Tooling)
+- [20 Freestanding](21-Freestanding)
