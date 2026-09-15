@@ -25,7 +25,7 @@
 - [12 Comptime](12-Comptime)
 - [13 Macros](13-Macros)
 
-**Numbers and hardware**
+**Numbers**
 
 - [14 Tensors](14-Tensors)
 
