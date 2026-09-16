@@ -22,10 +22,9 @@ The pages are numbered in reading order. Each one covers a group of the language
 | 12 | [Comptime](12-Comptime) | `comptime`, `inline`, and code that runs while compiling |
 | 13 | [Macros](13-Macros) | macro calls and the standard library's macro system |
 | 14 | [Tensors](14-Tensors) | `Tensor<T, [dims]>`, element access, broadcasting, SIMD |
-| 15 | [GPU](15-GPU) | `gpu_launch` and the grid/block/thread builtins |
-| 16 | [Reflection](16-Reflection) | the type AST, `parse`, `json`, `stringify` |
-| 17 | [Ownership](17-Ownership) | reference counting, drops, `--explain-ownership` |
-| 18 | [Attributes](18-Attributes) | `@[derive]`, `@[no_std]`, `@[vectorize]`, `@[optimize]` |
-| 19 | [Standard Library](19-Standard-Library) | `strings`, `file`, `sqlite`, `grammar` |
-| 20 | [Tooling](20-Tooling) | the IR stages, the flags, the test format, the diagnostics |
-| 21 | [Freestanding](21-Freestanding) | `@[no_std]`, the entry point, the heap without libc |
+| 15 | [Reflection](15-Reflection) | the type AST, `parse`, `json`, `stringify` |
+| 16 | [Ownership](16-Ownership) | reference counting, drops, `--explain-ownership` |
+| 17 | [Attributes](17-Attributes) | `@[derive]`, `@[no_std]`, `@[vectorize]`, `@[optimize]` |
+| 18 | [Standard Library](18-Standard-Library) | `strings`, `file`, `sqlite`, `grammar` |
+| 19 | [Tooling](19-Tooling) | the IR stages, the flags, the test format, the diagnostics |
+| 20 | [Freestanding](20-Freestanding) | `@[no_std]`, the entry point, the heap without libc |
