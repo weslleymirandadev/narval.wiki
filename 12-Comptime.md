@@ -42,7 +42,7 @@ $ narval folding.nv
 
 The usual precedence applies (`*` before `+`, parentheses override), `int` is a 64-bit signed
 integer and `float` is a double — see [Operators](04-Operators) and
-[Values and Types](05-Values-and-Types).
+[Types](05-Types).
 
 ## A comptime expression
 
