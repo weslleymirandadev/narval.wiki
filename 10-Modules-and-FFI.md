@@ -343,13 +343,37 @@ work();
 
 ```console
 $ narval asm.nv
-loc("asm.nv":4:12)warning: no value bound for 'r' here; it is only assigned inside a nested block. Using 0
-0
+1
 ```
 
-The statement is parsed and type-checked — `r` takes the type of `x` — but it emits nothing in the
-NIR pipeline, so `r` is never assigned and reads as `0`. Inline assembly does not run yet
-(Checked 2026-09-12).
+The statement lowers to LLVM inline assembly. Every input contributes a general register (`r`)
+holding the variable's integer value, and an output `x -> r` is the classic in/out pair: the
+output register is tied to the input's, which is `"=r,0"` in the constraint string, so the
+instruction is expected to modify that register and `r` is bound to it. Operand numbering inside
+the template follows the constraint order — `$0` is the first output and the inputs come after it,
+so with one output and one input `$0` and `$1` are the same register. Results are boxed back as
+integers, the op is marked as having side effects (a template whose result is unused is not dropped
+as dead code), and several output bindings ride inside a single struct result.
+
+The template is assembly for the target, so what it does depends on where it runs. On x86-64:
+
+```narval
+def double_it(v: int): None {
+    asm { "addq $1, $0" } input { reg v; } output { v -> r; }
+    write(r);
+}
+
+double_it(5);
+```
+
+```console
+$ narval asm.nv
+10
+```
+
+`addq $1, $0` adds the input register into the output one, and since the two are tied the value
+doubles. Constraints are general registers only for now, and an output has to name a variable that
+appears in `input`; the checker rejects anything else (Checked 2026-09-16).
 
 `naked_asm def NAME: asm { return \`...\`; }` declares a function whose whole body is raw assembly,
 and the name is used as the entry point of a `@[no_std]` build. Here `_start` should exit with
