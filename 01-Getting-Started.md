@@ -32,7 +32,7 @@ $ narval closure.nv
 ```
 
 An `@[no_std]` program is the one case that does need an entry point of its own; see
-[Freestanding](11-Freestanding).
+[Freestanding](21-Freestanding).
 
 ## The command line
 
