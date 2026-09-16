@@ -197,8 +197,8 @@ instance prints as its fields:
 ```narval
 @[derive(debug)]
 class User {
-    name: str;
-    age: int;
+    public mut name: str;
+    public mut age: int;
 }
 
 u = new User();
