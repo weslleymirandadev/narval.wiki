@@ -371,7 +371,7 @@ prog.nv:1:7: ERROR: Identifier 'any' not found.
 
 This is why the values that come back from `spawn`, `wait` and `recv` are typed as `int` by the
 checker until the language has a dynamic type to name them with; see [Concurrency](11-Concurrency)
-and [Values and Types](05-Values-and-Types) (Checked 2026-09-12).
+and [Types](05-Types) (Checked 2026-09-12).
 
 ## `char`
 
@@ -395,7 +395,7 @@ A
 ```
 
 A single-quoted literal is not a `char` and neither is an element of a string, so the conversion is
-the supported route in and `int` the route out. [Values and Types](05-Values-and-Types) covers the
+the supported route in and `int` the route out. [Types](05-Types) covers the
 conversion in full.
 
 ## What reflection does not do yet
