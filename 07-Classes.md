@@ -2,14 +2,14 @@
 
 ## A class
 
-A class declares its fields and its methods. `mut` marks a field that can be assigned after
-construction, `public` marks a method callable from outside, and a method reaches its own fields
-through `self`:
+A class declares its fields and its methods. A field is private to its class until it says
+`public`, and it can only be assigned after construction when it says `mut`; `public` on a method
+makes it callable from outside. A method reaches its own fields through `self`:
 
 ```narval
 class User {
-    mut name: str;
-    mut age: int;
+    public mut name: str;
+    public mut age: int;
 
     public greet(): str {
         return "hi " + self.name;
@@ -47,8 +47,8 @@ of `new Class(...)`, and it fills the fields through `self`:
 
 ```narval
 class User {
-    name: str;
-    age: int;
+    public mut name: str;
+    public mut age: int;
 
     new(name: str, age: int) {
         self.name = name;
@@ -75,7 +75,7 @@ can validate or compute what it stores:
 
 ```narval
 class Temperature {
-    celsius: float;
+    public mut celsius: float;
 
     public new(celsius: float): None {
         if celsius < -273.15 {
