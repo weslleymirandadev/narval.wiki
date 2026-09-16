@@ -2,9 +2,9 @@
 
 ## A class
 
-A class declares its fields and its methods. A field is private to its class until it says
-`public`, and it can only be assigned after construction when it says `mut`; `public` on a method
-makes it callable from outside. A method reaches its own fields through `self`:
+A class declares its fields and its methods; [Types](05-Types) covers the declaration itself and
+what `public` and `mut` mean on a field. `public` on a method makes it callable from outside, and a
+method reaches its own fields through `self`:
 
 ```narval
 class User {
