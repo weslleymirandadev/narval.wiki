@@ -376,8 +376,7 @@ doubles. Constraints are general registers only for now, and an output has to na
 appears in `input`; the checker rejects anything else (Checked 2026-09-16).
 
 `naked_asm def NAME: asm { return \`...\`; }` declares a function whose whole body is raw assembly,
-and the name is used as the entry point of a `@[no_std]` build. Here `_start` should exit with
-status 7:
+and the name is used as the entry point of a `@[no_std]` build. Here `_start` exits with status 7:
 
 ```narval
 @[no_std]
@@ -388,8 +387,14 @@ naked_asm def _start: asm {
 }
 ```
 
-`narval -b` builds this without error, but the assembly body is dropped, so the binary exits `0`
-instead of `7`: the parser fills `naked_asm_body` and no backend pass consumes it. The name still
-selects the entry symbol (`_start` is preferred over `main`). A `@[no_std]` program should therefore
-use an ordinary `def _start(): int { return ...; }`, which returns its value as the exit code
-(Checked 2026-09-12).
+```console
+$ narval -b start.nv && ./start; echo $?
+7
+```
+
+The body goes out as a single inline asm with no operands, and because there are no operands every
+`$` in it is literal — `mov $60, %rax` is written as-is. The instruction sequence is the function,
+so nothing is appended after it: a template that does not end the function itself has to provide
+its own `ret`. The name still selects the entry symbol (`_start` is preferred over `main`). A
+`@[no_std]` program can also use an ordinary `def _start(): int { return ...; }`, which returns its
+value as the exit code (Checked 2026-09-16).
