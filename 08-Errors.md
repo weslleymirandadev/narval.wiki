@@ -27,7 +27,7 @@ $ narval values.nv
 
 The tag is the type name, not the payload: `write(Some(5))` prints `<object:Option::Some>` whatever
 the wrapped value is. A value that may be absent is checked with `or` (below), and the type name of
-a wrapper is written with the format in [Values and Types](05-Values-and-Types).
+a wrapper is written with the format in [Types](05-Types).
 
 ## `None` as a value
 
