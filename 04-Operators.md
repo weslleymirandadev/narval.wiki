@@ -182,9 +182,9 @@ $ narval asm.nv
 1
 ```
 
-The statement parses and the rest of the program runs, but inline assembly is only lowered through
-the legacy path and is a no-op in the current NIR pipeline, so `b` is not actually produced here.
-`->` is not otherwise an expression operator in the language.
+The statement is lowered to LLVM inline assembly, and `b` is bound to the register tied to `a` —
+see [Inline assembly](10-Modules-and-FFI) for what the input and output blocks mean. `->` is not
+otherwise an expression operator in the language.
 
 ## Match arm: `=>`
 
