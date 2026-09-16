@@ -21,8 +21,8 @@ and `@hasField(T, "name")` a `bool` for whether a class has that field:
 
 ```narval
 class User {
-    name: str;
-    age: int;
+    public mut name: str;
+    public mut age: int;
 }
 
 write(@typeName(User));
@@ -58,8 +58,8 @@ the loop body stays compile-time. This builds a string and runs:
 
 ```narval
 class User {
-    name: str;
-    age: int;
+    public mut name: str;
+    public mut age: int;
 }
 
 comptime def names(): str {
@@ -83,8 +83,8 @@ as a run-time value:
 
 ```narval
 class User {
-    name: str;
-    age: int;
+    public mut name: str;
+    public mut age: int;
 }
 
 comptime for f in @fields(User) {
@@ -143,8 +143,8 @@ expression - the initialiser of a `comptime` binding, or the body of a `comptime
 
 ```narval
 class User {
-    name: str;
-    age: int;
+    public mut name: str;
+    public mut age: int;
 }
 
 comptime k = type.kind(User);
@@ -311,8 +311,8 @@ builtin. `@[derive(json)]` generates `to_json(): str` and `@[derive(from_json)]`
 ```narval
 @[derive(json, from_json)]
 class User {
-    name: str;
-    age: int;
+    public mut name: str;
+    public mut age: int;
 }
 
 u = new User();
