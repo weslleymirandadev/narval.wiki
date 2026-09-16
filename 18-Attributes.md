@@ -221,7 +221,7 @@ compile time.
 ## The other attributes
 
 - `@[vectorize]` on an element-wise loop over a float tensor asks for SIMD; see
-  [Tensors and SIMD](14-Tensors).
+  [Tensors](05-Types).
 - `@[no_std]` marks a program that is built without libc and the runtime; see
   [Freestanding](21-Freestanding).
 - `@[optimize(tile=..., vectorize)]` passes tiling and vectorization hints to the transform pass.
