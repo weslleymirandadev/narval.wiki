@@ -7,8 +7,8 @@ An attribute is a bracketed list before the declaration it applies to:
 ```narval
 @[derive(eq, debug, json)]
 class User {
-    name: str;
-    age: int;
+    public mut name: str;
+    public mut age: int;
 }
 ```
 
@@ -26,8 +26,8 @@ unknown **derive** is an error (CE001).
 ```narval
 @[derive(eq)]
 class User {
-    name: str;
-    age: int;
+    public mut name: str;
+    public mut age: int;
 }
 
 a = new User();
@@ -59,8 +59,8 @@ false
 ```narval
 @[derive(ord, hash)]
 class P {
-    x: int;
-    y: int;
+    public mut x: int;
+    public mut y: int;
 }
 
 a = new P();
@@ -94,8 +94,8 @@ same.
 ```narval
 @[derive(debug)]
 class User {
-    name: str;
-    age: int;
+    public mut name: str;
+    public mut age: int;
 }
 
 a = new User();
@@ -118,8 +118,8 @@ string is expected.
 ```narval
 @[derive(clone)]
 class User {
-    name: str;
-    age: int;
+    public mut name: str;
+    public mut age: int;
 }
 
 a = new User();
@@ -147,9 +147,9 @@ independent one. Writing through the clone leaves the original untouched.
 ```narval
 @[derive(json, from_json)]
 class User {
-    name: str;
-    age: int;
-    admin: bool;
+    public mut name: str;
+    public mut age: int;
+    public mut admin: bool;
 }
 
 a = new User();
@@ -197,8 +197,8 @@ comptime def derive_csv(cls: str, fields: array): str {
 
 @[derive(debug, eq, csv)]
 class User {
-    name: str;
-    age: int;
+    public mut name: str;
+    public mut age: int;
 }
 
 a = new User();
