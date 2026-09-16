@@ -426,7 +426,7 @@ $ narval prog.nv
 
 The early `return` in `pick` short-circuits the rest of the function, and `fact` uses the same shape
 to recurse. A function typed `None` returns by falling off the end of its body — a bare `return;`
-does not parse and `return None;` is refused, as [Values and Types](05-Values-and-Types) shows.
+does not parse and `return None;` is refused, as [Types](05-Types) shows.
 
 ## The conditional expression
 
