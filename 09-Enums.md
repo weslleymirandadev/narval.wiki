@@ -132,7 +132,7 @@ green
 
 Listing every variant is enough -- an exhaustive match needs no `_` arm. (`_` in a `match` is not a
 throwaway pattern but a reference to a variable named `default`; see
-[Values and Types](05-Values-and-Types).)
+[Types](05-Types).)
 
 ## The enum name itself
 
