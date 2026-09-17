@@ -111,3 +111,119 @@ got 1`.
 A method is called with the receiver on the left, and it can return anything a function can. The
 `__str__` and `__eq__` methods that `@[derive(...)]` writes are the same mechanism with names the
 compiler gives special meaning — see [Attributes and derive](18-Attributes).
+
+## Inheritance
+
+`extends` puts one class on top of another: the subclass starts with the parent's fields and methods,
+and it can write a method again to override it.
+
+```narval
+class Base {
+    public greet(): str {
+        return "base";
+    }
+}
+
+class Child extends Base {
+    public greet(): str {
+        return "child";
+    }
+}
+
+write(new Child().greet());
+```
+
+```console
+$ narval inherit.nv
+child
+```
+
+Overriding a method of an ordinary parent needs no marker. The `override` keyword is required only
+when the parent is `abstract`, below.
+
+## Interfaces
+
+An interface is a list of method signatures, and a class that says `implements` has to provide every
+one of them:
+
+```narval
+interface Shape {
+    area(): float;
+    name(): str;
+}
+
+class Square implements Shape {
+    side: int;
+
+    public new(side: int): None {
+        self.side = side;
+    }
+
+    public area(): float {
+        return float(self.side * self.side);
+    }
+
+    public name(): str {
+        return "square";
+    }
+}
+
+s = new Square(3);
+write(s.name());
+write(s.area());
+```
+
+```console
+$ narval shape.nv
+square
+9.000000
+```
+
+Several interfaces follow one `implements`, separated by commas (`class Box implements Named, Sized`),
+and an interface can extend others (`interface Shape extends Named`), in which case the class has to
+satisfy the inherited ones as well. A method left out is a compile-time error: `Class 'Square' does
+not implement method 'name' required by interface 'Shape'`. An interface method is a signature and
+nothing else — writing a body inside the interface is a parse error, so there is no default
+implementation to fall back on.
+
+What the interface checks is the **names**: a method with different parameter or return types
+satisfies it just as well, which makes the signature part documentation for the reader. An interface
+is not a type either — `new I()` is refused (`'I' is not a class`), an interface cannot be the type of
+a variable or of a parameter, and a class that happens to have the same methods without saying
+`implements` does not become the interface (`cannot unify 'Loose' with 'Named'`) (Checked 2026-09-16).
+
+## Abstract classes
+
+`abstract class` is a class that cannot be instantiated, and its subclasses mark the methods they
+override with `override`:
+
+```narval
+abstract class Animal {
+    public sound(): str {
+        return "...";
+    }
+}
+
+class Dog extends Animal {
+    override public sound(): str {
+        return "woof";
+    }
+}
+
+d = new Dog();
+write(d.sound());
+```
+
+```console
+$ narval animal.nv
+woof
+```
+
+`new` on the abstract class itself stops with `Cannot instantiate abstract class 'Animal'`, and
+leaving the `override` out stops with `Method 'sound' overrides abstract parent method; add
+'override'`. A subclass that leaves an inherited method untouched passes the checker and then fails
+where the method is called — `method 'sound' of class 'Cat' has no body to call` — so a subclass of
+an abstract class overrides everything it inherits from it. An abstract class is not a type for a
+parameter either: `def describe(a: Animal)` is refused when a `Dog` is handed to it (`expected
+'Animal', got 'Dog'`), which makes it a way to share a body between related classes rather than a
+polymorphic base (Checked 2026-09-16).
