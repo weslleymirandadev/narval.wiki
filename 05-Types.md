@@ -739,6 +739,33 @@ $ narval prog.nv
 9
 ```
 
+### Adding an element
+
+A vector grows with `append`, one element at a time; `push` is the same operation under its older
+name:
+
+```narval
+v = [1, 2, 3];
+v.append(4);
+write(v);
+write(len(v));
+
+for i in 0..3 {
+    v.append(i);
+}
+write(v);
+```
+
+```console
+$ narval prog.nv
+[1, 2, 3, 4]
+4
+[1, 2, 3, 4, 0, 1, 2]
+```
+
+Appending is what makes a vector the container to reach for inside a loop, since an array's length
+belongs to its type.
+
 ### Slicing
 
 A bracket with a colon is a slice, written `[start:stop:step]`. Every component is optional. The
