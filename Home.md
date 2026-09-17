@@ -13,7 +13,7 @@ The pages are numbered in reading order, and the number is the page's own number
 | 03 | [Functions](03-Functions) | `def` `return` `mut`, parameters, and closures |
 | 04 | [Operators](04-Operators) | arithmetic, comparison, logic, bits, ranges, `@`, compound assignment |
 | 05 | [Types](05-Types) | the literal keywords and the widths, every conversion, the collections, a type of your own, tensors |
-| 07 | [Classes](07-Classes) | methods, visibility, inheritance, interfaces |
+| 07 | [Classes](07-Classes) | methods, visibility, inheritance, interfaces, abstract classes |
 | 08 | [Errors](08-Errors) | `try` `catch` `finally` `throw` `err` `or` `propagate` `None` |
 | 09 | [Enums](09-Enums) | `enum` and its values |
 | 10 | [Modules and FFI](10-Modules-and-FFI) | `import` `from` `as`, `extern`, `defer`, inline assembly |
